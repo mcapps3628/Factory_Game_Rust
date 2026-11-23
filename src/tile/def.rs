@@ -40,6 +40,7 @@ pub struct TileDef {
     pub producer: Option<ProducerDef>,
     pub conveyor_speed: Option<f32>,
     pub seller: bool,
+    pub researcher: bool,
     pub power_wire_offset: Option<Vec2>,
 }
 
@@ -55,6 +56,7 @@ impl TileDef {
         producer: None,
         conveyor_speed: None,
         seller: false,
+        researcher: false,
         power_wire_offset: Some(Vec2::ZERO),
     };
 }
@@ -76,12 +78,14 @@ pub enum TileType {
 
     //Power
     PowerPole,
-    BasicGenerator,
+    SolarPanel,
+    
+    ResearchLab,
 }
 
 impl TileType {
     /// Every tile type.
-    pub const ALL: [TileType; 9] = [
+    pub const ALL: [TileType; 10] = [
         TileType::Basic,
         TileType::Furnace,
         TileType::IronMine,
@@ -90,7 +94,8 @@ impl TileType {
         TileType::WireMaker,
         TileType::Seller,
         TileType::PowerPole,
-        TileType::BasicGenerator,
+        TileType::SolarPanel,
+        TileType::ResearchLab,
     ];
 
     pub fn def(self) -> TileDef {
@@ -130,9 +135,9 @@ impl TileType {
                     interval: 4.0,
                 }),
                 ports: vec![
-                    PortDef { local: IVec2::new(0, 0), facing: Direction::South, kind: PortKind::Output },
+                    PortDef { local: IVec2::new(0, 0), facing: Direction::East, kind: PortKind::Output },
                 ],
-                size: IVec2::new(1, 2),
+                size: IVec2::new(1, 1),
                 ..TileDef::BASE
             },
 
@@ -145,9 +150,9 @@ impl TileType {
                     interval: 2.0,
                 }),
                 ports: vec![
-                    PortDef { local: IVec2::new(0, 0), facing: Direction::South, kind: PortKind::Output },
+                    PortDef { local: IVec2::new(0, 0), facing: Direction::East, kind: PortKind::Output },
                 ],
-                size: IVec2::new(1, 2),
+                size: IVec2::new(1, 1),
                 ..TileDef::BASE
             },
 
@@ -203,13 +208,22 @@ impl TileType {
                 ..TileDef::BASE
             },
 
-            TileType::BasicGenerator => TileDef {
+            TileType::SolarPanel => TileDef {
                 name: "Basic Generator",
                 cost: 50,
                 texture_path: "tiles/basic.png",
-                size: IVec2::new(2, 3),
+                size: IVec2::new(1, 1),
                 ..TileDef::BASE
             },
+            
+            TileType::ResearchLab => TileDef {
+                name: "Research Lab",
+                cost: 75,
+                texture_path: "tiles/basic.png",
+                size: IVec2::new(2, 2),
+                researcher: true,
+                ..TileDef::BASE
+            }
         }
     }
 }

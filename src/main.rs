@@ -1,3 +1,4 @@
+use bevy::gizmos::grid;
 use bevy::prelude::*;
 
 mod economy;
@@ -23,6 +24,7 @@ fn main() {
             power::PowerPlugin,
         ))
         .insert_resource(economy::Money(500))
+        .insert_resource(economy::ResearchPoints(0))
         .init_resource::<PlayerInventory>()
         .init_resource::<SelectedItem>()
         .add_systems(Startup, (setup_camera, give_starting_items))

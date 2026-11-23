@@ -5,8 +5,13 @@ use crate::tile::{Tile, TileType};
 // Positive = produces, negative = consumes
 fn power_of(tile_type: TileType) -> Option<f32> {
     match tile_type {
-        TileType::BasicGenerator => Some(50.0),
-        TileType::Furnace => Some(-10.0),
+        TileType::Furnace => Some(-20.0),
+        TileType::CoalMine => Some(-10.0),
+        TileType::IronMine => Some(-10.0),
+
+        //Power tiles
+        TileType::PowerPole => Some(0.0),
+        TileType::SolarPanel => Some(50.0),
         _ => None,
     }
 }

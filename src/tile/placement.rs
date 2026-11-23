@@ -10,6 +10,7 @@ use super::processing::{Inventory, Processor, Producer};
 use crate::economy::Money;
 use crate::tile::belt::Belt;
 use crate::tile::port::{NeedsLink, Ports};
+use crate::tile::research::Researcher;
 use crate::tile::seller::Seller;
 
 // Per-instance data for every placed tile.
@@ -142,6 +143,10 @@ pub fn place_tile(
 
     if def.seller {
         tile.insert(Seller);
+    }
+
+    if def.researcher {
+        tile.insert(Researcher);
     }
 
     let entity = tile.id();

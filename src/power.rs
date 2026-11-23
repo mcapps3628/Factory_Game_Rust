@@ -5,12 +5,7 @@ mod wiring;
 
 use bevy::prelude::*;
 
-use crate::mode::cursor_not_over_ui;
-
-/// Is_Wiring resource
-fn wiring_active(wiring: Res<wiring::IsWiring>) -> bool {
-    wiring.0
-}
+use crate::mode::{cursor_not_over_ui, PlayerMode};
 
 pub struct PowerPlugin;
 
@@ -26,9 +21,9 @@ impl Plugin for PowerPlugin {
                     // Player input: pick two nodes to wire or unwire them
                     wiring::toggle_wiring,
                     wiring::select_power_node
-                        .run_if(wiring_active)
+                        .run_if(in_state(PlayerMode::Power))
                         .run_if(cursor_not_over_ui),
-                    wiring::draw_mouse_wire.run_if(wiring_active),
+                    wiring::draw_mouse_wire.run_if(in_state(PlayerMode::Power)),
                     wiring::draw_wires,
                     (
                         attach::attach_power,

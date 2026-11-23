@@ -5,20 +5,22 @@ mod power_menu;
 
 use bevy::prelude::*;
 use crate::mode;
-use crate::mode::PlayerMode;
+use crate::mode::{cursor_over_ui, PlayerMode};
 
 pub struct UiPlugin;
 
 impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(
-            Startup,
-            (
-                hud::spawn_hud,
-                build_menu::spawn_build_menu,
-                inventory_menu::spawn_inventory_menu,
-            ),
-        )
+        app.init_resource::<build_menu::ActiveTab>()
+            .add_systems(Startup, build_menu::spawn_build_ui)
+            .add_systems(Update, (
+                build_menu::cycle_tabs.run_if(in_state(PlayerMode::Build)),
+                build_menu::update_tabs,
+                build_menu::scroll_tabs
+                    .run_if(in_state(PlayerMode::Build))
+                    .run_if(cursor_over_ui),
+                build_menu::highlight_tiles,
+            ))
             .add_systems(
                 Update,
                 (

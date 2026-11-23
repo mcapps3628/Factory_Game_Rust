@@ -51,6 +51,10 @@ pub fn cursor_not_over_ui(interactions: Query<&Interaction>) -> bool {
     interactions.iter().all(|i| *i == Interaction::None)
 }
 
+pub fn cursor_over_ui(interactions: Query<&Interaction>) -> bool {
+    interactions.iter().any(|i| *i != Interaction::None)
+}
+
 /// Cursor handling
 
 pub fn update_cursor(

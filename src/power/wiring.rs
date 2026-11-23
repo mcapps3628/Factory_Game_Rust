@@ -1,6 +1,5 @@
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
-
 use super::def::PowerNode;
 use crate::tile::{cursor_grid_pos, Grid};
 
@@ -32,10 +31,9 @@ pub fn select_power_node(
     camera: Single<(&Camera, &GlobalTransform), With<Camera2d>>,
     grid: Res<Grid>,
     mut nodes: Query<&mut PowerNode>,
-    is_wiring: Res<IsWiring>,
     mut selected: ResMut<SelectedPowerNodes>,
 ) {
-    if !is_wiring.0 || !mouse.just_pressed(MouseButton::Left) {
+    if !mouse.just_pressed(MouseButton::Left) {
         return;
     }
 

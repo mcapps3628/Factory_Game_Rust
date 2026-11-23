@@ -8,6 +8,7 @@ pub(crate) mod port;
 mod belt;
 mod flow;
 mod seller;
+mod research;
 
 pub use def::TileType;
 pub use placement::SelectedTile;
@@ -51,6 +52,7 @@ impl Plugin for TilePlugin {
                     flow::machine_io,
                     flow::transfer_items,
                     seller::sell_items,
+                    research::research_items,
                     belt::update_belts,
                 )
                     .chain(),
