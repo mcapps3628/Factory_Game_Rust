@@ -4,7 +4,7 @@ use crate::item::ItemType;
 use crate::tile::direction::Direction;
 use crate::tile::port::{PortDef, PortKind};
 
-/// A crafting recipe. Data is shared among every tile.
+/// A crafting recipe. Data is shared among every tile
 #[derive(Debug, Clone, Copy)]
 pub struct Recipe {
     pub inputs: &'static [(ItemType, u32)],
@@ -28,8 +28,8 @@ pub enum PortDirection {
     West,
 }
 
-/// Everything that is true of a tile type (not of one placed instance).
-/// A tile gets behaviors by having them set to Some(..).
+/// Everything that is true of a tile type (not of one placed instance)
+/// Get behaviors by setting to Some()
 pub struct TileDef {
     pub name: &'static str,
     pub cost: u32,
@@ -45,7 +45,7 @@ pub struct TileDef {
 }
 
 impl TileDef {
-    /// Starting point for definitions: every behavior off.
+    // Starting point for definitions.
     const BASE: TileDef = TileDef {
         name: "",
         cost: 0,
@@ -79,7 +79,7 @@ pub enum TileType {
     //Power
     PowerPole,
     SolarPanel,
-    
+
     ResearchLab,
 }
 
@@ -215,7 +215,7 @@ impl TileType {
                 size: IVec2::new(1, 1),
                 ..TileDef::BASE
             },
-            
+
             TileType::ResearchLab => TileDef {
                 name: "Research Lab",
                 cost: 75,

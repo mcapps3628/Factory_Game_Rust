@@ -9,6 +9,7 @@ mod tile;
 mod ui;
 mod sell;
 mod power;
+mod research_system;
 
 use crate::sell::click_to_sell;
 use item::ItemType;

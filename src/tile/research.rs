@@ -1,5 +1,6 @@
 use bevy::prelude::*;
 use crate::economy::Money;
+use crate::item::ItemType;
 use crate::tile::port::Ports;
 
 #[derive(Component)]
@@ -9,7 +10,7 @@ pub fn research_items(mut researchers: Query<&mut Ports, With<Researcher>>, mut 
     for mut ports in &mut researchers {
         for port in ports.0.iter_mut() {
             if let Some(item) = port.slot.take() {
-                money.0 += item.def().cost; //TODO: Change to research
+                //TODO: Add items to research list
             }
         }
     }
