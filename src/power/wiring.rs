@@ -2,6 +2,18 @@ use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
 use super::def::PowerNode;
 use crate::tile::{cursor_grid_pos, Grid};
+use crate::mode::PlayerMode;
+
+/* pub fn cleanup_partial_wire(mut selected: ResMut<SelectedPowerNodes>) {
+    Cancels a half-drawn wire when leaving Power mode,
+    without hiding already-connected wires
+    selected.nodes.clear();
+} */
+
+// In App setup:
+//app.add_systems(OnExit(PlayerMode::Power), cleanup_partial_wire);
+
+//TODO: Add this
 
 /// Is the player in wiring mode? (P toggles it.)
 #[derive(Resource, Default)]
@@ -17,11 +29,15 @@ pub fn toggle_wiring(
     keys: Res<ButtonInput<KeyCode>>,
     mut wiring: ResMut<IsWiring>,
     mut selected: ResMut<SelectedPowerNodes>,
+    mode: Res<State<PlayerMode>>
 ) {
-    if keys.just_pressed(KeyCode::KeyP) {
+    if *mode.get() != PlayerMode::Power {
+        // Run build logic
+        selected.nodes.clear(); // never carry a half-made wire across modes,
+    }
+
+    if keys.just_pressed(KeyCode::KeyP) || keys.just_pressed(KeyCode::Escape) {
         wiring.0 = !wiring.0;
-        selected.nodes.clear(); // never carry a half-made wire across modes
-        info!("Wiring: {}", wiring.0);
     }
 }
 
@@ -47,7 +63,7 @@ pub fn select_power_node(
 
     selected.nodes.push(entity);
 
-    // Second pick completes the pair: wire them (or unwire them if already wired), then reset
+    // Second pick completes the pair, wire them (or unwire them if already wired), then reset
     if selected.nodes.len() == 2 {
         let (a, b) = (selected.nodes[0], selected.nodes[1]);
         toggle_connection(&mut nodes, a, b);
