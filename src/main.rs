@@ -1,4 +1,4 @@
-use bevy::gizmos::grid;
+use bevy::{camera::ScalingMode, gizmos::grid};
 use bevy::prelude::*;
 
 mod economy;
@@ -18,7 +18,14 @@ use player_inventory::{PlayerInventory, SelectedItem};
 fn main() {
     App::new()
         .add_plugins((
-            DefaultPlugins,
+            DefaultPlugins.set(WindowPlugin {
+                primary_window: Some(Window {
+                    fit_canvas_to_parent: true,
+                    prevent_default_event_handling: false,
+                    ..default()
+                }),
+                ..default()
+            }),
             mode::ModePlugin,
             tile::TilePlugin,
             ui::UiPlugin,
@@ -34,7 +41,17 @@ fn main() {
 }
 
 fn setup_camera(mut commands: Commands) {
-    commands.spawn(Camera2d);
+    commands.spawn((
+        Camera2d,
+        Projection::from(OrthographicProjection {
+            // Window size
+            scaling_mode: ScalingMode::AutoMin {
+                min_width: 1280.0,
+                min_height: 720.0,
+            },
+            ..OrthographicProjection::default_2d()
+        }),
+    ));
 }
 
 // TEMP: so there is something to put into furnaces while testing
