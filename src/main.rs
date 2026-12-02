@@ -35,7 +35,7 @@ fn main() {
         .insert_resource(economy::ResearchPoints(0))
         .init_resource::<PlayerInventory>()
         .init_resource::<SelectedItem>()
-        .add_systems(Startup, (setup_camera))
+        .add_systems(Startup, setup_camera)
         .add_systems(Update, click_to_sell)
         .run();
 }
