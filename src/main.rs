@@ -35,7 +35,6 @@ fn main() {
         .insert_resource(economy::ResearchPoints(0))
         .init_resource::<PlayerInventory>()
         .init_resource::<SelectedItem>()
-        .add_systems(Startup, (setup_camera, give_starting_items))
         .add_systems(Update, click_to_sell)
         .run();
 }
@@ -52,10 +51,5 @@ fn setup_camera(mut commands: Commands) {
             ..OrthographicProjection::default_2d()
         }),
     ));
-}
-
-// TEMP: so there is something to put into furnaces while testing
-fn give_starting_items(mut player: ResMut<PlayerInventory>) {
-    player.add(ItemType::IronOre, 20);
 }
  
