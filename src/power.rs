@@ -13,7 +13,6 @@ impl Plugin for PowerPlugin {
     fn build(&self, app: &mut App) {
         app
             .init_resource::<def::PowerNetworks>()
-            .init_resource::<wiring::IsWiring>()
             .init_resource::<wiring::SelectedPowerNodes>()
             .add_systems(
                 Update,

@@ -4,42 +4,36 @@ use super::def::PowerNode;
 use crate::tile::{cursor_grid_pos, Grid};
 use crate::mode::PlayerMode;
 
-/* pub fn cleanup_partial_wire(mut selected: ResMut<SelectedPowerNodes>) {
-    Cancels a half-drawn wire when leaving Power mode,
-    without hiding already-connected wires
-    selected.nodes.clear();
-} */
-
-// In App setup:
-//app.add_systems(OnExit(PlayerMode::Power), cleanup_partial_wire);
-
-//TODO: Add this
-
-/// Is the player in wiring mode? (P toggles it.)
-#[derive(Resource, Default)]
-pub struct IsWiring(pub bool);
-
 /// The node(s) picked so far for the wire being made. Cleared after every pair.
 #[derive(Resource, Default)]
 pub struct SelectedPowerNodes {
     pub nodes: Vec<Entity>,
 }
 
+// Toggle wiring mode & clear nodes on exit
 pub fn toggle_wiring(
     keys: Res<ButtonInput<KeyCode>>,
-    mut wiring: ResMut<IsWiring>,
     mut selected: ResMut<SelectedPowerNodes>,
-    mode: Res<State<PlayerMode>>
+    mode: Res<State<PlayerMode>>,
+    mut next_mode: ResMut<NextState<PlayerMode>>,
 ) {
-    if *mode.get() != PlayerMode::Power {
-        // Run build logic
-        selected.nodes.clear(); // never carry a half-made wire across modes,
-    }
-
-    if keys.just_pressed(KeyCode::KeyP) || keys.just_pressed(KeyCode::Escape) {
-        wiring.0 = !wiring.0;
+    if keys.just_pressed(KeyCode::KeyP) {
+        match mode.get() {
+            PlayerMode::Power => {
+                next_mode.set(PlayerMode::Normal);
+                selected.nodes.clear();
+            }
+            _ => { 
+                next_mode.set(PlayerMode::Power); 
+                selected.nodes.clear();
+            }
+        }
+    } else if keys.just_pressed(KeyCode::Escape) && *mode.get() == PlayerMode::Power {
+        next_mode.set(PlayerMode::Normal);
+        selected.nodes.clear();
     }
 }
+
 
 pub fn select_power_node(
     mouse: Res<ButtonInput<MouseButton>>,
@@ -107,12 +101,12 @@ pub fn draw_mouse_wire(
     mut gizmos: Gizmos,
     window: Single<&Window, With<PrimaryWindow>>,
     camera: Single<(&Camera, &GlobalTransform), With<Camera2d>>,
-    is_wiring: Res<IsWiring>,
+    mode: Res<State<PlayerMode>>,
     selected: Res<SelectedPowerNodes>,
     transforms: Query<&Transform>,
 ) {
     // Only while wiring and exactly one end has been picked
-    if !is_wiring.0 || selected.nodes.len() != 1 {
+    if *mode.get() != PlayerMode::Power || selected.nodes.len() != 1 {
         return;
     }
     let Ok(start) = transforms.get(selected.nodes[0]) else { return };
