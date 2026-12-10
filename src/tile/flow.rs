@@ -62,7 +62,7 @@ pub fn machine_io(mut machines: Query<(&mut Ports, &mut Inventory, Option<&Proce
 /// machine automatically backs things up behind it.
 pub fn transfer_items(mut tiles: Query<(Entity, &mut Ports)>) {
     // Pass 1: decide the moves using read-only access.
-    // (Rust won't let us hold two mutable borrows of the query at once.)
+    // (Rust won't let you hold two mutable borrows of the query at once.)
     let mut moves: Vec<(Entity, usize, PortRef, ItemType)> = Vec::new();
 
     for (entity, ports) in tiles.iter() {

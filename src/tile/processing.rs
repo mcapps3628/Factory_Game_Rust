@@ -71,7 +71,7 @@ pub fn process(
 pub fn produce(
     mut commands: Commands,
     time: Res<Time>,
-    mut query: Query<(&mut Producer, &mut Inventory, &Transform)>,
+    mut query: Query<(&mut Producer, &mut Inventory, &Transform), With<Powered>>,
 ) {
     for (mut producer, mut inv, transform) in &mut query {
         producer.timer.tick(time.delta());

@@ -19,11 +19,11 @@ pub struct TabDef {
 pub const BUILD_TABS: &[TabDef] = &[
     TabDef {
         name: "Basic",
-        tiles: &[TileType::Basic, TileType::Belt],
+        tiles: &[TileType::Basic],
     },
     TabDef {
         name: "Machines",
-        tiles: &[TileType::Furnace, TileType::IronMine],
+        tiles: &[TileType::Furnace],
     },
     TabDef {
         name: "Extractors",
@@ -33,6 +33,10 @@ pub const BUILD_TABS: &[TabDef] = &[
         name: "Power",
         tiles: &[TileType::PowerPole, TileType::SolarPanel],
     },
+    TabDef {
+        name: "Logistics",
+        tiles: &[TileType::Belt],
+    }
 ];
 
 // Layout numbers. The scroll maths below uses these, so keep them in one place.
