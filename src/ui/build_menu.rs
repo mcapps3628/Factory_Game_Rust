@@ -19,7 +19,7 @@ pub struct TabDef {
 pub const BUILD_TABS: &[TabDef] = &[
     TabDef {
         name: "Basic",
-        tiles: &[TileType::Basic],
+        tiles: &[TileType::Basic, TileType::Seller],
     },
     TabDef {
         name: "Machines",
