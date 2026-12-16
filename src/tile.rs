@@ -9,12 +9,14 @@ mod belt;
 mod flow;
 mod seller;
 mod research;
+mod splitter;
 
 pub use def::TileType;
 pub use placement::SelectedTile;
 pub use grid::Grid;
 pub use placement::Tile;
 pub use grid::*;
+pub use splitter::*;
 
 use bevy::prelude::*;
 
@@ -54,6 +56,7 @@ impl Plugin for TilePlugin {
                     seller::sell_items,
                     research::research_items,
                     belt::update_belts,
+                    splitter::update_splitters,
                 )
                     .chain(),
             );

@@ -12,6 +12,7 @@ use crate::tile::belt::Belt;
 use crate::tile::port::{NeedsLink, Ports};
 use crate::tile::research::Researcher;
 use crate::tile::seller::Seller;
+use crate::tile::splitter::Splitter;
 
 // Per-instance data for every placed tile.
 #[derive(Component)]
@@ -135,6 +136,10 @@ pub fn place_tile(
             speed,
             items: Vec::new(),
         });
+    }
+
+    if def.splitter {
+        tile.insert(Splitter { next_output: 0 });
     }
 
     if !def.ports.is_empty() {

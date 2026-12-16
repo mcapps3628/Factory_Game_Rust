@@ -52,7 +52,7 @@ pub fn update_hud(
     }
     if state.is_changed() {
         mode_text.0 = format!(
-            "Mode: {:?}   [B] build   [E] inventory   [Esc] cancel",
+            "Mode: {:?}   [B] Build   [E] Inventory   [P] Power   [Esc] Cancel",
             state.get()
         );
     }

@@ -6,10 +6,8 @@ use super::{dimmed, ModePanel};
 use crate::mode::PlayerMode;
 use crate::tile::{SelectedTile, TileType};
 
-// ===========================================================================
 // THE PLACE YOU EDIT: which tiles appear in which tab.
 // The UI below is generated from this table.
-// ===========================================================================
 
 pub struct TabDef {
     pub name: &'static str,
@@ -35,7 +33,7 @@ pub const BUILD_TABS: &[TabDef] = &[
     },
     TabDef {
         name: "Logistics",
-        tiles: &[TileType::Belt],
+        tiles: &[TileType::Belt, TileType::Splitter],
     }
 ];
 

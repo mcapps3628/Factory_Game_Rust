@@ -39,6 +39,7 @@ pub struct TileDef {
     pub processor: Option<Recipe>,
     pub producer: Option<ProducerDef>,
     pub conveyor_speed: Option<f32>,
+    pub splitter: bool,
     pub seller: bool,
     pub researcher: bool,
     pub power_wire_offset: Option<Vec2>,
@@ -55,6 +56,7 @@ impl TileDef {
         processor: None,
         producer: None,
         conveyor_speed: None,
+        splitter: false,
         seller: false,
         researcher: false,
         power_wire_offset: Some(Vec2::ZERO),
@@ -64,16 +66,18 @@ impl TileDef {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum TileType {
     Basic,
-    Furnace,
 
     //Extractors
     IronMine,
     CoalMine,
 
+    //Logistics
     Belt,
+    Splitter,
 
     //Processors
     WireMaker,
+    Furnace,
     Seller,
 
     //Power
@@ -85,12 +89,13 @@ pub enum TileType {
 
 impl TileType {
     /// Every tile type.
-    pub const ALL: [TileType; 10] = [
+    pub const ALL: [TileType; 11] = [
         TileType::Basic,
         TileType::Furnace,
         TileType::IronMine,
         TileType::CoalMine,
         TileType::Belt,
+        TileType::Splitter,
         TileType::WireMaker,
         TileType::Seller,
         TileType::PowerPole,
@@ -170,6 +175,20 @@ impl TileType {
                 ..TileDef::BASE
             },
 
+            TileType::Splitter => TileDef {
+                name: "Splitter",
+                cost: 5,
+                texture_path: "tiles/basic.png",
+                ports: vec![
+                    PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
+                    PortDef { local: IVec2::ZERO, facing: Direction::North, kind: PortKind::Output },
+                    PortDef { local: IVec2::ZERO, facing: Direction::East, kind: PortKind::Output },
+                    PortDef { local: IVec2::ZERO, facing: Direction::South, kind: PortKind::Output },
+                ],
+                splitter: true,
+                ..TileDef::BASE
+            },
+
             TileType::WireMaker => TileDef {
                 name: "Wire Maker",
                 cost: 50,
@@ -209,7 +228,7 @@ impl TileType {
             },
 
             TileType::SolarPanel => TileDef {
-                name: "Basic Generator",
+                name: "Solar Panel",
                 cost: 50,
                 texture_path: "tiles/basic.png",
                 size: IVec2::new(1, 1),

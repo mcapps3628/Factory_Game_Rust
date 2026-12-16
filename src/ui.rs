@@ -12,7 +12,9 @@ pub struct UiPlugin;
 impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<build_menu::ActiveTab>()
-            .add_systems(Startup, build_menu::spawn_build_ui)
+            .add_systems(Startup, 
+                (build_menu::spawn_build_ui, hud::spawn_hud)
+            )
             .add_systems(Update, (
                 build_menu::cycle_tabs.run_if(in_state(PlayerMode::Build)),
                 build_menu::update_tabs,
