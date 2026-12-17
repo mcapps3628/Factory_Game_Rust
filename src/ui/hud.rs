@@ -48,11 +48,11 @@ pub fn update_hud(
     mut mode_text: Single<&mut Text, With<ModeText>>,
 ) {
     if money.is_changed() {
-        money_text.0 = format!("Money: ${}", money.0);
+        money_text.0 = format!("${}", money.0);
     }
     if state.is_changed() {
         mode_text.0 = format!(
-            "Mode: {:?}   [B] Build   [E] Inventory   [P] Power   [Esc] Cancel",
+            "Mode: {:?}   [B] Build   [P] Power   [Esc] Cancel",
             state.get()
         );
     }
