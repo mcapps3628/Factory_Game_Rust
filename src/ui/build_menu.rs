@@ -21,7 +21,7 @@ pub const BUILD_TABS: &[TabDef] = &[
     },
     TabDef {
         name: "Machines",
-        tiles: &[TileType::Furnace],
+        tiles: &[TileType::Furnace, TileType::WireMaker],
     },
     TabDef {
         name: "Extractors",

@@ -21,13 +21,13 @@ impl ItemType {
 
             ItemType::IronOre => ItemDef {
                 name: "Iron Ore",
-                cost: 2,
+                cost: 1,
                 color: Color::srgb(0.4, 0.7, 1.0),
             },
 
             ItemType::IronIngot => ItemDef {
                 name: "Iron Plate",
-                cost: 5,
+                cost: 2,
                 color: Color::srgb(1.0, 0.5, 0.2),
             },
 

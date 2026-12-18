@@ -17,6 +17,7 @@ pub use grid::Grid;
 pub use placement::Tile;
 pub use grid::*;
 pub use splitter::*;
+pub use placement::PlaceDirection;
 
 use bevy::prelude::*;
 

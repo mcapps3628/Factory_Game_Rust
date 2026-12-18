@@ -58,4 +58,9 @@ impl Direction {
             size
         }
     }
+
+    pub fn to_quat(self) -> Quat {
+        let angle = -(self.quarter_turns() as f32) * std::f32::consts::FRAC_PI_2;
+        Quat::from_rotation_z(angle)
+    }
 }

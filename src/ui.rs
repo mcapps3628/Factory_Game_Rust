@@ -13,7 +13,7 @@ impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<build_menu::ActiveTab>()
             .add_systems(Startup, 
-                (build_menu::spawn_build_ui, hud::spawn_hud)
+                (build_menu::spawn_build_ui, hud::spawn_hud, hud::spawn_rotation_preview)
             )
             .add_systems(Update, (
                 build_menu::cycle_tabs.run_if(in_state(PlayerMode::Build)),
@@ -28,6 +28,8 @@ impl Plugin for UiPlugin {
                 (
                     sync_panels,
                     hud::update_hud,
+                    hud::update_rotation_preview
+                        .run_if(in_state(PlayerMode::Build)),
                     build_menu::highlight_tiles,
                     inventory_menu::update_counts,
                     inventory_menu::highlight_items,
