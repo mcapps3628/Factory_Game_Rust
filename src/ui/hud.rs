@@ -79,6 +79,15 @@ pub fn spawn_rotation_preview(
     ));
 }
 
+pub fn despawn_rotation_preview(
+    mut commands: Commands,
+    preview_q: Query<Entity, With<RotationPreview>>,
+) {
+    for entity in &preview_q {
+        commands.entity(entity).despawn();
+    }
+}
+
 pub fn update_rotation_preview(
     window: Single<&Window, With<PrimaryWindow>>,
     camera_q: Single<(&Camera, &GlobalTransform)>,

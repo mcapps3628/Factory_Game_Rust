@@ -12,17 +12,23 @@ pub struct UiPlugin;
 impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<build_menu::ActiveTab>()
-            .add_systems(Startup, 
-                (build_menu::spawn_build_ui, hud::spawn_hud, hud::spawn_rotation_preview)
+            .add_systems(
+                Startup,
+                (build_menu::spawn_build_ui, hud::spawn_hud),
             )
-            .add_systems(Update, (
-                build_menu::cycle_tabs.run_if(in_state(PlayerMode::Build)),
-                build_menu::update_tabs,
-                build_menu::scroll_tabs
-                    .run_if(in_state(PlayerMode::Build))
-                    .run_if(cursor_over_ui),
-                build_menu::highlight_tiles,
-            ))
+            .add_systems(OnEnter(PlayerMode::Build), hud::spawn_rotation_preview)
+            .add_systems(OnExit(PlayerMode::Build), hud::despawn_rotation_preview)
+            .add_systems(
+                Update,
+                (
+                    build_menu::cycle_tabs.run_if(in_state(PlayerMode::Build)),
+                    build_menu::update_tabs,
+                    build_menu::scroll_tabs
+                        .run_if(in_state(PlayerMode::Build))
+                        .run_if(cursor_over_ui),
+                    build_menu::highlight_tiles,
+                ),
+            )
             .add_systems(
                 Update,
                 (
@@ -30,7 +36,6 @@ impl Plugin for UiPlugin {
                     hud::update_hud,
                     hud::update_rotation_preview
                         .run_if(in_state(PlayerMode::Build)),
-                    build_menu::highlight_tiles,
                     inventory_menu::update_counts,
                     inventory_menu::highlight_items,
                     mode::update_cursor,
