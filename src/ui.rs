@@ -1,7 +1,7 @@
 mod build_menu;
 mod hud;
-mod inventory_menu;
 mod power_menu;
+mod research_ui;
 
 use bevy::prelude::*;
 use crate::mode;
@@ -14,7 +14,7 @@ impl Plugin for UiPlugin {
         app.init_resource::<build_menu::ActiveTab>()
             .add_systems(
                 Startup,
-                (build_menu::spawn_build_ui, hud::spawn_hud),
+                (build_menu::spawn_build_ui, hud::spawn_hud, research_ui::spawn_research_ui,),
             )
             .add_systems(OnEnter(PlayerMode::Build), hud::spawn_rotation_preview)
             .add_systems(OnExit(PlayerMode::Build), hud::despawn_rotation_preview)
@@ -36,9 +36,8 @@ impl Plugin for UiPlugin {
                     hud::update_hud,
                     hud::update_rotation_preview
                         .run_if(in_state(PlayerMode::Build)),
-                    inventory_menu::update_counts,
-                    inventory_menu::highlight_items,
                     mode::update_cursor,
+                    research_ui::toggle_research_ui,
                 ),
             );
     }

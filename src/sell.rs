@@ -24,7 +24,7 @@ pub fn click_to_sell(
     selected_item: Res<SelectedItem>,
     mode: Res<State<PlayerMode>>,
 ) {
-    if !keys.just_pressed(KeyCode::KeyS) || *mode.get() != PlayerMode::Inventory {
+    if !keys.just_pressed(KeyCode::KeyS) {
         return;
     }
 

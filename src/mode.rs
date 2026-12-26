@@ -6,7 +6,6 @@ pub enum PlayerMode {
     #[default]
     Build,
     Normal,
-    Inventory,
     Power,
 }
 
@@ -35,9 +34,6 @@ fn change_mode(
 
     if keys.just_pressed(KeyCode::KeyB) {
         next.set(toggle(PlayerMode::Build));
-    }
-    if keys.just_pressed(KeyCode::KeyE) {
-        next.set(toggle(PlayerMode::Inventory));
     }
     if keys.just_pressed(KeyCode::Escape) {
         next.set(PlayerMode::Normal);
@@ -69,7 +65,6 @@ pub fn update_cursor(
 
     let icon = match state.get() {
         PlayerMode::Build => SystemCursorIcon::Pointer,
-        PlayerMode::Inventory => SystemCursorIcon::Pointer,
         PlayerMode::Normal => SystemCursorIcon::Default,
         PlayerMode::Power => SystemCursorIcon::Crosshair,
     };
