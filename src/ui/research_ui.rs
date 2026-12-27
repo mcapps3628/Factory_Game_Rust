@@ -1,6 +1,7 @@
 use bevy::prelude::*;
 use bevy::ui_widgets::Button;
 use crate::research_system::{ResearchDef, ResearchType};
+use crate::research_system::ResearchType::*;
 
 #[derive(Component)]
 pub struct ResearchNode;
@@ -15,31 +16,31 @@ pub struct ResearchButtonDef {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ResearchButtons {
-    Test1,
+    BasicLogistics,
     Test2,
     Test3,
 }
 
 impl ResearchButtons {
     pub const ALL: [Self; 3] = [
-        Self::Test1,
+        Self::BasicLogistics,
         Self::Test2,
         Self::Test3,
     ];
 
     pub const fn def(self) -> ResearchButtonDef {
         match self {
-            Self::Test1 => ResearchButtonDef {
-                research_type: None, //TODO: Replace with Some(ResearchType::...)
-                location: IVec2::new(1, 1),
+            Self::BasicLogistics => ResearchButtonDef {
+                research_type: Some(BasicProcessing), //TODO: Replace with Some(ResearchType::...)
+                location: IVec2::new(1, 3),
             },
             Self::Test2 => ResearchButtonDef {
                 research_type: None,
-                location: IVec2::new(2, 1),
+                location: IVec2::new(2, 2),
             },
             Self::Test3 => ResearchButtonDef {
                 research_type: None,
-                location: IVec2::new(3, 2),
+                location: IVec2::new(2, 4),
             },
         }
     }
@@ -55,8 +56,9 @@ pub fn spawn_research_ui(
             display: Display::Grid,
             width: Val::Percent(90.0),
             height: Val::Percent(90.0),
-            grid_template_columns: RepeatedGridTrack::flex(8, 1.0),
-            grid_template_rows: RepeatedGridTrack::flex(4, 1.0),
+            margin: UiRect::all(Val::Auto),
+            grid_template_columns: RepeatedGridTrack::flex(10, 1.0),
+            grid_template_rows: RepeatedGridTrack::flex(5, 1.0),
             column_gap: Val::Px(12.0),
             row_gap: Val::Px(12.0),
             padding: UiRect::all(Val::Px(16.0)),
@@ -66,8 +68,30 @@ pub fn spawn_research_ui(
     ))
         .with_children(|parent| {
             for button in ResearchButtons::ALL {
-                //TODO: Add button
                 let def = button.def();
+
+                // Safely unwrap title
+                let title = match def.research_type {
+                    Some(research) => research.def().name,
+                    None => "None",
+                };
+
+                // Cost Text
+                let cost = match def.research_type {
+                    Some(research) => {
+                        let items = research.def().items;
+                        if items.is_empty() {
+                            "Free".to_string()
+                        } else {
+                            items
+                                .iter()
+                                .map(|(item, count)| format!("{count}x {item:?}"))
+                                .collect::<Vec<_>>()
+                                .join(", ")
+                        }
+                    }
+                    None => "Free".to_string(),
+                };
 
                 parent.spawn((
                     Button,
@@ -75,12 +99,21 @@ pub fn spawn_research_ui(
                     Node {
                         grid_column: GridPlacement::start(button.def().location.x as i16),
                         grid_row: GridPlacement::start(button.def().location.y as i16),
+                        justify_content: JustifyContent::Center,
+                        align_items: AlignItems::Center,
                         ..default()
                     },
                     BackgroundColor(Color::srgb(0.25, 0.25, 0.3)),
                 ))
                     .with_children(|button_parent| {
-                        //TODO: Spawn text
+                        button_parent.spawn((
+                            Text::new(title.to_owned() + "\n" + "\n" + &*cost),
+                            TextFont {
+                                font_size: FontSize::Px(12.0),
+                                ..default()
+                            },
+                            TextColor(Color::WHITE),
+                        ));
                     });
             }
         });

@@ -213,11 +213,8 @@ pub fn cycle_tabs(keys: Res<ButtonInput<KeyCode>>, mut active: ResMut<ActiveTab>
     if count == 0 {
         return;
     }
-    if keys.just_pressed(KeyCode::KeyE) {
+    if keys.just_pressed(KeyCode::Tab) {
         active.0 = (active.0 + 1) % count;
-    }
-    if keys.just_pressed(KeyCode::KeyQ) {
-        active.0 = (active.0 + count - 1) % count;
     }
 }
 
