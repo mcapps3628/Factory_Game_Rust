@@ -85,7 +85,7 @@ pub fn spawn_build_ui(mut commands: Commands) {
         .spawn((
             ModePanel(PlayerMode::Build), // only visible in Build mode
             Interaction::default(),       // empty panel area counts as "over UI"
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.7)),
+            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.8)),
             Node {
                 position_type: PositionType::Absolute,
                 bottom: Val::Px(10.0),

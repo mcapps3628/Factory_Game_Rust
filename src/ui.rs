@@ -18,6 +18,8 @@ impl Plugin for UiPlugin {
             )
             .add_systems(OnEnter(PlayerMode::Build), hud::spawn_rotation_preview)
             .add_systems(OnExit(PlayerMode::Build), hud::despawn_rotation_preview)
+            .add_systems(OnEnter(PlayerMode::Research), research_ui::toggle_research_ui)
+            .add_systems(OnExit(PlayerMode::Research), research_ui::toggle_research_ui)
             .add_systems(
                 Update,
                 (
@@ -37,7 +39,6 @@ impl Plugin for UiPlugin {
                     hud::update_rotation_preview
                         .run_if(in_state(PlayerMode::Build)),
                     mode::update_cursor,
-                    research_ui::toggle_research_ui,
                 ),
             );
     }

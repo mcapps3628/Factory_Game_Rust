@@ -52,8 +52,9 @@ pub fn spawn_research_ui(
     commands.spawn((
         ResearchNode,
         Interaction::default(),
+        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.8)),
         Node {
-            display: Display::Grid,
+            display: Display::None,
             width: Val::Percent(90.0),
             height: Val::Percent(90.0),
             margin: UiRect::all(Val::Auto),
@@ -64,7 +65,6 @@ pub fn spawn_research_ui(
             padding: UiRect::all(Val::Px(16.0)),
             ..default()
         },
-        BackgroundColor(Color::srgb(0.15, 0.15, 0.15)),
     ))
         .with_children(|parent| {
             for button in ResearchButtons::ALL {
@@ -120,13 +120,8 @@ pub fn spawn_research_ui(
 }
 
 pub fn toggle_research_ui(
-    input: Res<ButtonInput<KeyCode>>,
     mut node: Single<&mut Node, With<ResearchNode>>,
 ) {
-    if !input.just_pressed(KeyCode::KeyE) {
-        return;
-    }
-
     node.display = match node.display {
         Display::None => Display::Grid,
         _ => Display::None,
