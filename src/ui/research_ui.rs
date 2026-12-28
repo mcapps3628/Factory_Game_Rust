@@ -40,7 +40,7 @@ impl ResearchButtons {
             },
             Self::Test3 => ResearchButtonDef {
                 research_type: None,
-                location: IVec2::new(2, 4),
+                location: IVec2::new(2, 5),
             },
         }
     }
@@ -58,7 +58,7 @@ pub fn spawn_research_ui(
             width: Val::Percent(90.0),
             height: Val::Percent(90.0),
             margin: UiRect::all(Val::Auto),
-            grid_template_columns: RepeatedGridTrack::flex(10, 1.0),
+            grid_template_columns: RepeatedGridTrack::flex(5, 1.0),
             grid_template_rows: RepeatedGridTrack::flex(5, 1.0),
             column_gap: Val::Px(12.0),
             row_gap: Val::Px(12.0),
@@ -87,7 +87,7 @@ pub fn spawn_research_ui(
                                 .iter()
                                 .map(|(item, count)| format!("{count}x {item:?}"))
                                 .collect::<Vec<_>>()
-                                .join(", ")
+                                .join("\n")
                         }
                     }
                     None => "Free".to_string(),
@@ -107,7 +107,17 @@ pub fn spawn_research_ui(
                 ))
                     .with_children(|button_parent| {
                         button_parent.spawn((
-                            Text::new(title.to_owned() + "\n" + "\n" + &*cost),
+                            Text::new(title.to_owned()),
+                            TextFont {
+                                font_size: FontSize::Px(12.0),
+                                ..default()
+                            },
+                            TextColor(Color::WHITE),
+                        ));
+                    })
+                    .with_children(|button_parent| {
+                        button_parent.spawn((
+                            Text::new(cost.to_owned()),
                             TextFont {
                                 font_size: FontSize::Px(12.0),
                                 ..default()

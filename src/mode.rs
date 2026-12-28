@@ -33,7 +33,7 @@ fn change_mode(
         }
     };
 
-    if keys.just_pressed(KeyCode::KeyB) {
+    if keys.just_pressed(KeyCode::KeyQ) {
         next.set(toggle(PlayerMode::Build));
     }
     if keys.just_pressed(KeyCode::Escape) {
