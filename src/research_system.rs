@@ -25,7 +25,8 @@ impl ResearchDef {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ResearchType {
-    BasicProcessing, // Example placeholder
+    BasicProcessing,
+    
 }
 
 impl ResearchType {
@@ -35,7 +36,7 @@ impl ResearchType {
                 name: "Basic Processing",
                 prerequisite: None,
                 items: &[(ItemType::IronOre, 25), (ItemType::Coal, 25)],
-                reward: &[TileType::Furnace],
+                reward: &[TileType::WireMaker],
                 ..ResearchDef::BASE
             },
         }

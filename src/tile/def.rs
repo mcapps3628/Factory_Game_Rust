@@ -77,6 +77,7 @@ pub enum TileType {
 
     //Processors
     WireMaker,
+    Press,
     Furnace,
     Seller,
 
@@ -89,7 +90,7 @@ pub enum TileType {
 
 impl TileType {
     /// Every tile type.
-    pub const ALL: [TileType; 11] = [
+    pub const ALL: [TileType; 12] = [
         TileType::Basic,
         TileType::Furnace,
         TileType::IronMine,
@@ -97,6 +98,7 @@ impl TileType {
         TileType::Belt,
         TileType::Splitter,
         TileType::WireMaker,
+        TileType::Press,
         TileType::Seller,
         TileType::PowerPole,
         TileType::SolarPanel,
@@ -191,6 +193,23 @@ impl TileType {
 
             TileType::WireMaker => TileDef {
                 name: "Wire Maker",
+                cost: 50,
+                texture_path: "tiles/basic.png",
+                processor: Some(Recipe {
+                    inputs: &[(ItemType::IronIngot, 1)],
+                    outputs: &[(ItemType::IronWire, 1)],
+                    craft_time: 2.0,
+                }),
+                ports: vec![
+                    PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
+                    PortDef { local: IVec2::ZERO, facing: Direction::East, kind: PortKind::Output },
+                ],
+                size: IVec2::new(1, 2),
+                ..TileDef::BASE
+            },
+
+            TileType::Press => TileDef {
+                name: "Press",
                 cost: 50,
                 texture_path: "tiles/basic.png",
                 processor: Some(Recipe {
