@@ -2,10 +2,11 @@ mod build_menu;
 mod hud;
 mod power_menu;
 mod research_ui;
+mod tile_config_ui;
 
 use bevy::prelude::*;
 use crate::mode;
-use crate::mode::{cursor_over_ui, PlayerMode};
+use crate::mode::{cursor_over_ui, PlayerMode, cursor_not_over_ui};
 
 pub struct UiPlugin;
 
@@ -39,6 +40,20 @@ impl Plugin for UiPlugin {
                     hud::update_rotation_preview
                         .run_if(in_state(PlayerMode::Build)),
                     mode::update_cursor,
+                ),
+            )
+            .init_resource::<build_menu::ActiveTab>()
+            .init_resource::<tile_config_ui::ConfigTarget>() // add this
+            .add_systems(
+                Update,
+                (
+                    tile_config_ui::click_to_configure
+                        .run_if(in_state(PlayerMode::Normal))
+                        .run_if(cursor_not_over_ui),
+                    tile_config_ui::close_on_escape,
+                    tile_config_ui::rebuild_panel,
+                    tile_config_ui::update_info,
+                    tile_config_ui::highlight_recipes,
                 ),
             );
     }

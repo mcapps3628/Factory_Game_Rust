@@ -84,7 +84,5 @@ pub fn produce(
             continue; // buffer full: nothing produced, so no popup
         }
         *stored += 1;
-
-        //spawn output text
     }
 }

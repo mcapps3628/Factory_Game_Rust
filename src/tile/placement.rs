@@ -109,7 +109,7 @@ pub fn place_tile(
     // Each behavior in the definition adds its components
 
     // Place processor
-    if let Some(recipe) = def.processor {
+    if let Some(&recipe) = def.processor.first() {
         tile.insert((
             Processor {
                 recipe,

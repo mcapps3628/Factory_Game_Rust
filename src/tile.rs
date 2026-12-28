@@ -11,13 +11,14 @@ mod seller;
 mod research;
 mod splitter;
 
-pub use def::TileType;
 pub use placement::SelectedTile;
 pub use grid::Grid;
 pub use placement::Tile;
 pub use grid::*;
 pub use splitter::*;
 pub use placement::PlaceDirection;
+pub use processing::{Inventory, Processor, Producer};
+pub use def::{Recipe, TileType};
 
 use bevy::prelude::*;
 

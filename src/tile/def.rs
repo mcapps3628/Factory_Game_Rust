@@ -36,7 +36,7 @@ pub struct TileDef {
     pub texture_path: &'static str,
     pub size: IVec2,
     pub ports: Vec<PortDef>,
-    pub processor: Option<Recipe>,
+    pub processor: &'static [Recipe],
     pub producer: Option<ProducerDef>,
     pub conveyor_speed: Option<f32>,
     pub splitter: bool,
@@ -53,7 +53,7 @@ impl TileDef {
         texture_path: "",
         size: IVec2::new(1,1),
         ports: Vec::new(),
-        processor: None,
+        processor: &[],
         producer: None,
         conveyor_speed: None,
         splitter: false,
@@ -119,11 +119,11 @@ impl TileType {
                 name: "Furnace",
                 cost: 50,
                 texture_path: "tiles/furnace.png",
-                processor: Some(Recipe {
+                processor: &[Recipe {
                     inputs: &[(ItemType::IronOre, 1), (ItemType::Coal, 1)],
                     outputs: &[(ItemType::IronIngot, 1)],
                     craft_time: 4.0,
-                }),
+                }],
                 ports: vec![
                     PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
                     PortDef { local: IVec2::new(0, 1), facing: Direction::West, kind: PortKind::Input },
@@ -195,11 +195,17 @@ impl TileType {
                 name: "Wire Maker",
                 cost: 50,
                 texture_path: "tiles/basic.png",
-                processor: Some(Recipe {
-                    inputs: &[(ItemType::IronIngot, 1)],
-                    outputs: &[(ItemType::IronWire, 1)],
-                    craft_time: 2.0,
-                }),
+                processor: &[
+                    Recipe { // Iron
+                        inputs: &[(ItemType::IronIngot, 1)],
+                        outputs: &[(ItemType::IronWire, 1)],
+                        craft_time: 2.0,
+                    },
+                    Recipe { // Copper
+                        inputs: &[(ItemType::CopperIngot, 1)],
+                        outputs: &[(ItemType::CopperWire, 1)],
+                        craft_time: 2.0,
+                }],
                 ports: vec![
                     PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
                     PortDef { local: IVec2::ZERO, facing: Direction::East, kind: PortKind::Output },
@@ -212,11 +218,18 @@ impl TileType {
                 name: "Press",
                 cost: 50,
                 texture_path: "tiles/basic.png",
-                processor: Some(Recipe {
-                    inputs: &[(ItemType::IronIngot, 1)],
-                    outputs: &[(ItemType::IronWire, 1)],
-                    craft_time: 2.0,
-                }),
+                processor: &[
+                    Recipe { // Iron
+                        inputs: &[(ItemType::IronIngot, 1)],
+                        outputs: &[(ItemType::IronPlate, 1)],
+                        craft_time: 2.0,
+                    },
+                    Recipe { // Copper
+                        inputs: &[(ItemType::CopperIngot, 1)],
+                        outputs: &[(ItemType::CopperPlate, 1)],
+                        craft_time: 2.0,
+                    },
+                ],
                 ports: vec![
                     PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
                     PortDef { local: IVec2::ZERO, facing: Direction::East, kind: PortKind::Output },
