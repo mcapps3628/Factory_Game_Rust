@@ -5,7 +5,7 @@ use bevy::window::{CursorIcon, PrimaryWindow, SystemCursorIcon};
 pub enum PlayerMode {
     #[default]
     Build,
-    Normal,
+    View,
     Power,
     Research,
 }
@@ -27,7 +27,7 @@ fn change_mode(
     let mode = *current.get();
     let toggle = |target: PlayerMode| {
         if mode == target {
-            PlayerMode::Normal
+            PlayerMode::View
         } else {
             target
         }
@@ -37,7 +37,7 @@ fn change_mode(
         next.set(toggle(PlayerMode::Build));
     }
     if keys.just_pressed(KeyCode::Escape) {
-        next.set(PlayerMode::Normal);
+        next.set(PlayerMode::View);
     }
     if keys.just_pressed(KeyCode::KeyP) {
         next.set(toggle(PlayerMode::Power));
@@ -69,7 +69,7 @@ pub fn update_cursor(
 
     let icon = match state.get() {
         PlayerMode::Build => SystemCursorIcon::Pointer,
-        PlayerMode::Normal => SystemCursorIcon::Default,
+        PlayerMode::View => SystemCursorIcon::Default,
         PlayerMode::Power => SystemCursorIcon::Crosshair,
         _ => SystemCursorIcon::Default,
     };

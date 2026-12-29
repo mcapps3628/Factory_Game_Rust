@@ -4,6 +4,7 @@ use bevy::prelude::*;
 use crate::item::ItemType;
 use crate::research_system::{Researched, ResearchType, SelectedResearch};
 use crate::tile::port::Ports;
+use crate::ui;
 
 // Items delivered so far, kept separately for each research.
 #[derive(Resource, Default)]
@@ -17,6 +18,7 @@ pub fn research_items(
     mut selected: ResMut<SelectedResearch>,
     mut progress: ResMut<ResearchProgress>,
     mut researched: ResMut<Researched>,
+    mut commands: Commands,
 ) {
     let Some(research) = selected.0 else { return };
     let def = research.def();
@@ -53,6 +55,9 @@ pub fn research_items(
     if complete {
         researched.0.extend_from_slice(def.reward);
         selected.0 = None;
+
+        let text = format!("Research complete: {}", def.name);
         info!("Research complete: {}", def.name);
+        ui::spawn_popup(commands, text)
     }
 }

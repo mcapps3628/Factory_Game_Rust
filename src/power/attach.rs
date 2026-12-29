@@ -7,6 +7,7 @@ fn power_of(tile_type: TileType) -> Option<f32> {
     match tile_type {
         TileType::Furnace => Some(-20.0),
         TileType::WireMaker => Some(-20.0),
+        TileType::Press => Some(-20.0),
         TileType::CoalMine => Some(-10.0),
         TileType::IronMine => Some(-10.0),
 

@@ -144,3 +144,25 @@ pub fn toggle_research_ui(
         _ => Display::None,
     };
 }
+
+pub fn highlight_research(
+    researched: Res<Researched>,
+    selected: Res<SelectedResearch>,
+    mut buttons: Query<(&ResearchButton, &mut BackgroundColor)>,
+) {
+    for (button, mut color) in &mut buttons {
+        let Some(research) = button.0.research_type else {
+            continue;
+        };
+
+        color.0 = if researched.is_done(research) {
+            Color::srgb(0.3, 0.75, 0.35) // bright green: completed
+        } else if selected.0 == Some(research) {
+            Color::srgb(0.8, 0.65, 0.2) // yellow: in progress
+        } else if researched.can_research(research) {
+            Color::srgb(0.25, 0.25, 0.3) // normal: available
+        } else {
+            Color::srgb(0.12, 0.12, 0.14) // dark: locked
+        };
+    }
+}

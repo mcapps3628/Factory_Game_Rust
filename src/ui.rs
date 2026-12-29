@@ -7,6 +7,7 @@ mod tile_config_menu;
 use bevy::prelude::*;
 use crate::mode;
 use crate::mode::{cursor_over_ui, PlayerMode, cursor_not_over_ui};
+pub use hud::spawn_popup;
 
 pub struct UiPlugin;
 
@@ -31,6 +32,9 @@ impl Plugin for UiPlugin {
                         .run_if(cursor_over_ui),
                     build_menu::highlight_tiles,
                     build_menu::hide_locked_tabs,
+                    hud::animate_slide_out,
+                    hud::animate_slide_in,
+                    research_menu::highlight_research,
                 ),
             )
             .add_systems(
@@ -49,7 +53,7 @@ impl Plugin for UiPlugin {
                 Update,
                 (
                     tile_config_menu::click_to_configure
-                        .run_if(in_state(PlayerMode::Normal))
+                        .run_if(in_state(PlayerMode::View))
                         .run_if(cursor_not_over_ui),
                     tile_config_menu::close_on_escape,
                     tile_config_menu::rebuild_panel,

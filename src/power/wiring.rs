@@ -20,7 +20,7 @@ pub fn toggle_wiring(
     if keys.just_pressed(KeyCode::KeyP) {
         match mode.get() {
             PlayerMode::Power => {
-                next_mode.set(PlayerMode::Normal);
+                next_mode.set(PlayerMode::View);
                 selected.nodes.clear();
             }
             _ => { 
@@ -29,7 +29,7 @@ pub fn toggle_wiring(
             }
         }
     } else if keys.just_pressed(KeyCode::Escape) && *mode.get() == PlayerMode::Power {
-        next_mode.set(PlayerMode::Normal);
+        next_mode.set(PlayerMode::View);
         selected.nodes.clear();
     }
 }

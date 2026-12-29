@@ -5,6 +5,8 @@ use crate::economy::Money;
 use crate::mode::PlayerMode;
 use crate::tile::{TILE_SIZE, cursor_grid_pos, grid_to_world, PlaceDirection};
 
+const POPUP_TIME: f32 = 3.0;
+
 #[derive(Component)]
 pub struct MoneyText;
 
@@ -57,7 +59,7 @@ pub fn update_hud(
     }
     if state.is_changed() {
         mode_text.0 = format!(
-            "Mode: {:?}   [B] Build   [P] Power   [Esc] Cancel",
+            "Mode: {:?}   [Q] Build   [P] Power   [Esc] Cancel",
             state.get()
         );
     }
@@ -106,6 +108,89 @@ pub fn update_rotation_preview(
             //TODO: Add visibility
         } else {
             //TODO: Remove visibility
+        }
+    }
+}
+
+#[derive(Component)]
+pub struct SlideOut {
+    duration: Timer,
+    distance_x: Val,
+}
+
+#[derive(Component)]
+pub struct SlideIn {
+    duration: Timer,
+    distance_x: Val,
+}
+
+pub fn spawn_popup(
+    mut commands: Commands,
+    text: String
+) {
+    let entity = commands
+        .spawn((
+            Node {
+                position_type: PositionType::Absolute,
+                top: px(16.0),
+                right: px(16.0),
+                padding: UiRect::all(px(12.0)),
+                ..default()
+            },
+            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.8)),
+            UiTransform::from_translation(Val2::new(percent(120.0), px(0.0))),
+            SlideIn {
+                duration: Timer::from_seconds(0.4, TimerMode::Once),
+                distance_x: percent(120.0),
+            },
+            children![Text::new(text)],
+        ))
+        .id();
+
+    let mut delayed = commands.delayed();
+
+    // Remove SlideIn so it doesn't overwrite SlideOut!
+    delayed
+        .secs(POPUP_TIME)
+        .entity(entity)
+        .remove::<SlideIn>()
+        .insert(SlideOut {
+            duration: Timer::from_seconds(0.4, TimerMode::Once),
+            distance_x: percent(120.0),
+        });
+
+    // Despawn entity
+    delayed.secs(POPUP_TIME + 0.4).entity(entity).despawn();
+}
+
+pub fn animate_slide_in(
+    time: Res<Time>,
+    mut query: Query<(&mut SlideIn, &mut UiTransform)>,
+) {
+    for (mut slide, mut transform) in &mut query {
+        slide.duration.tick(time.delta());
+        let t = slide.duration.fraction();
+        let eased = 1.0 - (1.0 - t).powi(3); // Cubic ease-out
+
+        if let Val::Percent(target_pct) = slide.distance_x {
+            // Counts DOWN from 120% -> 0%
+            transform.translation.x = percent(target_pct * (1.0 - eased));
+        }
+    }
+}
+
+pub fn animate_slide_out(
+    time: Res<Time>,
+    mut query: Query<(&mut SlideOut, &mut UiTransform)>,
+) {
+    for (mut slide, mut transform) in &mut query {
+        slide.duration.tick(time.delta());
+        let t = slide.duration.fraction();
+        let eased = t * t * t; // Cubic ease-in
+
+        if let Val::Percent(target_pct) = slide.distance_x {
+            // Counts UP from 0% -> 120%
+            transform.translation.x = percent(target_pct * eased);
         }
     }
 }

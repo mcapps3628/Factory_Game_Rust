@@ -37,6 +37,7 @@ fn main() {
         .init_resource::<SelectedItem>()
         .init_resource::<Researched>()
         .add_systems(Startup, setup_camera)
+        .add_systems(Startup, test_setup)
         .run();
 }
 
@@ -52,5 +53,9 @@ fn setup_camera(mut commands: Commands) {
             ..OrthographicProjection::default_2d()
         }),
     ));
+}
+
+fn test_setup(mut commands: Commands) {
+    ui::spawn_popup(commands, "Welcome!".parse().unwrap());
 }
  

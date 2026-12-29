@@ -7,7 +7,7 @@ use crate::item::ItemType;
 use crate::power::def::Powered;
 use crate::tile::grid::TILE_SIZE;
 
-/// A miner stops producing once its output buffer holds this many.
+// A miner stops producing once its output buffer holds this many.
 const OUTPUT_CAP: u32 = 1;
 
 #[derive(Component)]
@@ -16,7 +16,7 @@ pub struct Processor {
     pub progress: f32,
 }
 
-/// Makes items out of nothing on a timer and puts them in the output buffer.
+// Makes items out of nothing on a timer and puts them in the output buffer.
 #[derive(Component)]
 pub struct Producer {
     pub item: ItemType,
@@ -34,7 +34,7 @@ pub struct OutputText {
     pub timer: Timer,
 }
 
-/// Runs in FixedUpdate
+// Runs in FixedUpdate
 pub fn process(
     time: Res<Time>,
     mut query: Query<(&mut Processor, &mut Inventory), With<Powered>>,
