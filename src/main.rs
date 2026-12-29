@@ -7,13 +7,12 @@ mod mode;
 mod player_inventory;
 mod tile;
 mod ui;
-mod sell;
 mod power;
 mod research_system;
 
-use crate::sell::click_to_sell;
 use item::ItemType;
 use player_inventory::{PlayerInventory, SelectedItem};
+use crate::research_system::{Researched, SelectedResearch};
 
 fn main() {
     App::new()
@@ -33,10 +32,11 @@ fn main() {
         ))
         .insert_resource(economy::Money(500))
         .insert_resource(economy::ResearchPoints(0))
+        .insert_resource(research_system::SelectedResearch(None))
         .init_resource::<PlayerInventory>()
         .init_resource::<SelectedItem>()
+        .init_resource::<Researched>()
         .add_systems(Startup, setup_camera)
-        .add_systems(Update, click_to_sell)
         .run();
 }
 

@@ -1,6 +1,6 @@
 use bevy::prelude::*;
-use bevy::ui_widgets::Button;
-use crate::research_system::{ResearchDef, ResearchType};
+use bevy::ui_widgets::{Activate, Button};
+use crate::research_system::{ResearchDef, ResearchType, Researched, SelectedResearch};
 use crate::research_system::ResearchType::*;
 
 #[derive(Component)]
@@ -31,8 +31,8 @@ impl ResearchButtons {
     pub const fn def(self) -> ResearchButtonDef {
         match self {
             Self::BasicLogistics => ResearchButtonDef {
-                research_type: Some(BasicProcessing), //TODO: Replace with Some(ResearchType::...)
-                location: IVec2::new(1, 3),
+                research_type: Some(BasicProcessing),
+                location: IVec2::new(1, 3), //Values have to be over 0
             },
             Self::Test2 => ResearchButtonDef {
                 research_type: None,
@@ -40,7 +40,7 @@ impl ResearchButtons {
             },
             Self::Test3 => ResearchButtonDef {
                 research_type: None,
-                location: IVec2::new(2, 5),
+                location: IVec2::new(2, 4),
             },
         }
     }
@@ -58,7 +58,7 @@ pub fn spawn_research_ui(
             width: Val::Percent(90.0),
             height: Val::Percent(90.0),
             margin: UiRect::all(Val::Auto),
-            grid_template_columns: RepeatedGridTrack::flex(5, 1.0),
+            grid_template_columns: RepeatedGridTrack::flex(4, 1.0),
             grid_template_rows: RepeatedGridTrack::flex(5, 1.0),
             column_gap: Val::Px(12.0),
             row_gap: Val::Px(12.0),
@@ -69,6 +69,8 @@ pub fn spawn_research_ui(
         .with_children(|parent| {
             for button in ResearchButtons::ALL {
                 let def = button.def();
+
+                let research_type = def.research_type;
 
                 // Safely unwrap title
                 let title = match def.research_type {
@@ -105,6 +107,11 @@ pub fn spawn_research_ui(
                     },
                     BackgroundColor(Color::srgb(0.25, 0.25, 0.3)),
                 ))
+                    .observe(move |_: On<Activate>, mut selected: ResMut<SelectedResearch>| {
+                        let Some(research) = research_type else { return };
+                        selected.0 = Some(research);
+                        
+                    })
                     .with_children(|button_parent| {
                         button_parent.spawn((
                             Text::new(title.to_owned()),

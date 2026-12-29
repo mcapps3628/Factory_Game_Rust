@@ -271,6 +271,10 @@ impl TileType {
                 name: "Research Lab",
                 cost: 75,
                 texture_path: "tiles/basic.png",
+                ports: vec![
+                    PortDef { local: IVec2::ZERO, facing: Direction::West, kind: PortKind::Input },
+                    PortDef { local: IVec2::new(0, 1), facing: Direction::West, kind: PortKind::Input },
+                ],
                 size: IVec2::new(2, 2),
                 researcher: true,
                 ..TileDef::BASE

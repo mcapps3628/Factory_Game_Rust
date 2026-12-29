@@ -1,8 +1,8 @@
 mod build_menu;
 mod hud;
 mod power_menu;
-mod research_ui;
-mod tile_config_ui;
+mod research_menu;
+mod tile_config_menu;
 
 use bevy::prelude::*;
 use crate::mode;
@@ -15,12 +15,12 @@ impl Plugin for UiPlugin {
         app.init_resource::<build_menu::ActiveTab>()
             .add_systems(
                 Startup,
-                (build_menu::spawn_build_ui, hud::spawn_hud, research_ui::spawn_research_ui,),
+                (build_menu::spawn_build_ui, hud::spawn_hud, research_menu::spawn_research_ui,),
             )
             .add_systems(OnEnter(PlayerMode::Build), hud::spawn_rotation_preview)
             .add_systems(OnExit(PlayerMode::Build), hud::despawn_rotation_preview)
-            .add_systems(OnEnter(PlayerMode::Research), research_ui::toggle_research_ui)
-            .add_systems(OnExit(PlayerMode::Research), research_ui::toggle_research_ui)
+            .add_systems(OnEnter(PlayerMode::Research), research_menu::toggle_research_ui)
+            .add_systems(OnExit(PlayerMode::Research), research_menu::toggle_research_ui)
             .add_systems(
                 Update,
                 (
@@ -30,6 +30,7 @@ impl Plugin for UiPlugin {
                         .run_if(in_state(PlayerMode::Build))
                         .run_if(cursor_over_ui),
                     build_menu::highlight_tiles,
+                    build_menu::hide_locked_tabs,
                 ),
             )
             .add_systems(
@@ -43,17 +44,17 @@ impl Plugin for UiPlugin {
                 ),
             )
             .init_resource::<build_menu::ActiveTab>()
-            .init_resource::<tile_config_ui::ConfigTarget>() // add this
+            .init_resource::<tile_config_menu::ConfigTarget>() // add this
             .add_systems(
                 Update,
                 (
-                    tile_config_ui::click_to_configure
+                    tile_config_menu::click_to_configure
                         .run_if(in_state(PlayerMode::Normal))
                         .run_if(cursor_not_over_ui),
-                    tile_config_ui::close_on_escape,
-                    tile_config_ui::rebuild_panel,
-                    tile_config_ui::update_info,
-                    tile_config_ui::highlight_recipes,
+                    tile_config_menu::close_on_escape,
+                    tile_config_menu::rebuild_panel,
+                    tile_config_menu::update_info,
+                    tile_config_menu::highlight_recipes,
                 ),
             );
     }

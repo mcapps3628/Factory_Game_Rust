@@ -32,6 +32,7 @@ impl Plugin for TilePlugin {
             .init_resource::<grid::Grid>()
             .init_resource::<SelectedTile>()
             .init_resource::<placement::PlaceDirection>()
+            .init_resource::<research::ResearchProgress>()
             .add_systems(Startup, grid::spawn_grid_background)
             .add_systems(
                 Update,

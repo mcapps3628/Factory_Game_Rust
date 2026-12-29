@@ -202,7 +202,7 @@ pub fn highlight_recipes(
         color.0 = if selected {
             button_color
         } else {
-            dimmed(***&color)
+            dimmed(button_color)
         };
     }
 }

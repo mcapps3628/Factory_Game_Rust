@@ -4,6 +4,7 @@ use bevy::ui_widgets::{Activate, Button};
 
 use super::{dimmed, ModePanel};
 use crate::mode::PlayerMode;
+use crate::research_system::Researched;
 use crate::tile::{SelectedTile, TileType};
 
 // THE PLACE YOU EDIT: which tiles appear in which tab.
@@ -16,12 +17,12 @@ pub struct TabDef {
 
 pub const BUILD_TABS: &[TabDef] = &[
     TabDef {
-        name: "Basic",
-        tiles: &[TileType::Basic, TileType::Seller],
+        name: "Special",
+        tiles: &[TileType::Basic, TileType::Seller, TileType::ResearchLab],
     },
     TabDef {
         name: "Machines",
-        tiles: &[TileType::Furnace, TileType::WireMaker],
+        tiles: &[TileType::Furnace, TileType::WireMaker, TileType::Press],
     },
     TabDef {
         name: "Extractors",
@@ -49,19 +50,19 @@ const TAB_INACTIVE: Color = Color::srgb(0.15, 0.15, 0.18);
 
 // State and markers
 
-/// Index into BUILD_TABS.
+// Index into BUILD_TABS.
 #[derive(Resource, Default)]
 pub struct ActiveTab(pub usize);
 
-/// On a tab header button.
+// On a tab header button.
 #[derive(Component)]
 pub struct TabButton(pub usize);
 
-/// On a tab's clipped viewport. Shown only while its tab is active.
+// On a tab's clipped viewport. Shown only while its tab is active.
 #[derive(Component)]
 pub struct TabPanel(pub usize);
 
-/// On the wide row inside a viewport. `offset` is how far it is scrolled, in pixels.
+// On the wide row inside a viewport. `offset` is how far it is scrolled, in pixels.
 #[derive(Component)]
 pub struct ScrollRow {
     pub tab: usize,
@@ -69,11 +70,11 @@ pub struct ScrollRow {
     pub max_offset: f32,
 }
 
-/// On each tile button.
+// On each tile button.
 #[derive(Component)]
 pub struct TileButton(pub TileType);
 
-/// Total width of `n` buttons laid out in a row with gaps.
+// Total width of `n` buttons laid out in a row with gaps.
 fn content_width(n: usize) -> f32 {
     n as f32 * BUTTON_W + n.saturating_sub(1) as f32 * GAP
 }
@@ -177,8 +178,10 @@ pub fn spawn_build_ui(mut commands: Commands) {
                                         },
                                         BackgroundColor(Color::BLACK),
                                     ))
-                                        .observe(move |_: On<Activate>, mut selected: ResMut<SelectedTile>| {
-                                            selected.0 = tile;
+                                        .observe(move |_: On<Activate>, researched: Res<Researched>, mut selected: ResMut<SelectedTile>| {
+                                            if researched.is_unlocked(tile) {
+                                                selected.0 = tile;
+                                            }
                                         })
                                         .with_children(|button| {
                                             button.spawn((
@@ -207,7 +210,7 @@ pub fn spawn_build_ui(mut commands: Commands) {
 
 // Behavior
 
-/// Q = previous tab, E = next tab, wrapping around.
+// Tab = cycle tabs, it wraps around.
 pub fn cycle_tabs(keys: Res<ButtonInput<KeyCode>>, mut active: ResMut<ActiveTab>) {
     let count = BUILD_TABS.len();
     if count == 0 {
@@ -218,7 +221,7 @@ pub fn cycle_tabs(keys: Res<ButtonInput<KeyCode>>, mut active: ResMut<ActiveTab>
     }
 }
 
-/// Mouse wheel scrolls the ACTIVE tab's row sideways (only registered while the cursor is over UI).
+// Mouse wheel scrolls the ACTIVE tab's row sideways (only registered while the cursor is over UI).
 pub fn scroll_tabs(
     scroll: Res<AccumulatedMouseScroll>,
     active: Res<ActiveTab>,
@@ -244,7 +247,7 @@ pub fn scroll_tabs(
     }
 }
 
-/// Shows the active tab's viewport, hides the rest, and recolors the headers.
+// Shows the active tab's viewport, hides the rest, and recolors the headers.
 pub fn update_tabs(
     active: Res<ActiveTab>,
     mut panels: Query<(&TabPanel, &mut Node), Without<ScrollRow>>,
@@ -269,10 +272,11 @@ pub fn update_tabs(
     }
 }
 
-/// Selected tile = full color, others = darkened.
+// Selected tile = full color, others = darkened.
 pub fn highlight_tiles(
     selected: Res<SelectedTile>,
     mut buttons: Query<(&TileButton, &mut BackgroundColor), Without<TabButton>>,
+    researched: Res<Researched>,
 ) {
     if !selected.is_changed() {
         return;
@@ -283,6 +287,19 @@ pub fn highlight_tiles(
             color
         } else {
             dimmed(color)
+        };
+    }
+}
+
+pub fn hide_locked_tabs(
+    researched: Res<Researched>,
+    mut buttons: Query<(&TileButton, &mut Node)>,
+) {
+    for (button, mut node) in &mut buttons {
+        node.display = if researched.is_unlocked(button.0) {
+            Display::Flex
+        } else {
+            Display::None
         };
     }
 }
