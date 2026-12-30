@@ -5,7 +5,7 @@ use crate::economy::Money;
 use crate::mode::PlayerMode;
 use crate::tile::{TILE_SIZE, cursor_grid_pos, grid_to_world, PlaceDirection};
 
-const POPUP_TIME: f32 = 3.0;
+const POPUP_TIME: f32 = 5.0;
 
 #[derive(Component)]
 pub struct MoneyText;
@@ -59,7 +59,7 @@ pub fn update_hud(
     }
     if state.is_changed() {
         mode_text.0 = format!(
-            "Mode: {:?}   [Q] Build   [P] Power   [Esc] Cancel",
+            "Mode: {:?}   [Q] Build   [W] Power   [E] Research   [Esc] View",
             state.get()
         );
     }

@@ -9,6 +9,9 @@ use crate::mode;
 use crate::mode::{cursor_over_ui, PlayerMode, cursor_not_over_ui};
 pub use hud::spawn_popup;
 
+use bevy::picking::hover::Hovered;
+use bevy::ui_widgets::Button;
+
 pub struct UiPlugin;
 
 impl Plugin for UiPlugin {
@@ -41,6 +44,7 @@ impl Plugin for UiPlugin {
                 Update,
                 (
                     sync_panels,
+                    lighten_hovered,
                     hud::update_hud,
                     hud::update_rotation_preview
                         .run_if(in_state(PlayerMode::Build)),
@@ -61,6 +65,7 @@ impl Plugin for UiPlugin {
                     tile_config_menu::highlight_recipes,
                 ),
             );
+        let _ = app.try_register_required_components::<Button, Hovered>();
     }
 }
 
@@ -89,4 +94,21 @@ fn sync_panels(
 fn dimmed(color: Color) -> Color {
     let c = color.to_srgba();
     Color::srgb(c.red * 0.45, c.green * 0.45, c.blue * 0.45)
+}
+
+fn lighten_hovered(
+    mut commands: Commands,
+    buttons: Query<(Entity, &Hovered), (With<Button>, Changed<Hovered>)>,
+) {
+    let tint = Color::srgba(1.0, 1.0, 1.0, 0.05);
+
+    for (entity, hovered) in &buttons {
+        if hovered.get() {
+            commands.entity(entity).insert(BackgroundGradient::from(LinearGradient::to_bottom(
+                vec![ColorStop::auto(tint), ColorStop::auto(tint)],
+            )));
+        } else {
+            commands.entity(entity).remove::<BackgroundGradient>();
+        }
+    }
 }

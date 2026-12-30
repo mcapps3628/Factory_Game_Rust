@@ -39,7 +39,7 @@ fn change_mode(
     if keys.just_pressed(KeyCode::Escape) {
         next.set(PlayerMode::View);
     }
-    if keys.just_pressed(KeyCode::KeyP) {
+    if keys.just_pressed(KeyCode::KeyW) {
         next.set(toggle(PlayerMode::Power));
     }
     if keys.just_pressed(KeyCode::KeyE) {

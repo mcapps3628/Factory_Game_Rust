@@ -48,20 +48,28 @@ impl ResearchDef {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ResearchType {
+    BasicMetallurgy,
     BasicProcessing,
-
 }
 
 impl ResearchType {
-    pub const ALL: [Self; 1] = [Self::BasicProcessing]; // add new ones here
+    pub const ALL: [Self; 2] = [Self::BasicProcessing, Self::BasicMetallurgy]; // add new ones here
 }
 
 impl ResearchType {
     pub const fn def(self) -> ResearchDef {
         match self {
+            Self::BasicMetallurgy => ResearchDef {
+                name: "Basic Metallurgy",
+                prerequisite: None,
+                items: &[(ItemType::Coal, 15)],
+                reward: &[TileType::Furnace,],
+                ..ResearchDef::BASE
+            },
+
             Self::BasicProcessing => ResearchDef {
                 name: "Basic Processing",
-                prerequisite: None,
+                prerequisite: Some(Self::BasicMetallurgy),
                 items: &[(ItemType::IronOre, 25), (ItemType::Coal, 25)],
                 reward: &[TileType::WireMaker, TileType::Press],
                 ..ResearchDef::BASE

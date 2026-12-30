@@ -171,7 +171,7 @@ pub fn click_to_place(
     direction: Res<PlaceDirection>,
     asset_server: Res<AssetServer>,
 ) {
-    if !mouse.just_pressed(MouseButton::Left) {
+    if !mouse.pressed(MouseButton::Left) {
         return;
     }
 
